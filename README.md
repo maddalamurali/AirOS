@@ -37,3 +37,69 @@ AirOS/
 ├── main.py                 # Application entry point, camera loop & HUD renderer
 ├── requirements.txt        # Pinned project dependencies
 └── README.md               # Documentation
+
+Gesture Reference
+Action	Hand Gesture	Trigger / Behavior
+Move Cursor	Index finger extended only ([0, 1, 0, 0, 0])	Moves cursor across screen inside the active control box.
+Left Click	Index extended + quick tap of Thumb to Index knuckle (or snap Index + Middle together)	Triggers a single left-click with cooldown protection.
+Click & Drag	Index extended + pinch Thumb to Index knuckle and hold for 0.28s	Engages mouseDown while moving; release pinch to drop.
+Right Click	Index + Middle + Ring extended ([0, 1, 1, 1, 0]) + pinch Index & Middle	Opens the right-click context menu.
+Vertical Scroll	Index + Middle extended and spread apart ([0, 1, 1, 0, 0])	Move hand up or down to scroll active window smoothly.
+System Volume	Thumb + Index extended ([1, 1, 0, 0, 0])	Widen or narrow the thumb-index span to set volume (0%–100%).
+Switch Tabs	Open Palm ([1, 1, 1, 1, 1]) + brisk horizontal swipe	Swipe right for Next Tab (Ctrl+Tab) or left for Previous Tab.
+Play / Pause Media	Closed Fist ([0, 0, 0, 0, 0]) held steady for 0.5s	Toggles system media play/pause.
+Installation & Setup
+1. Clone the Repository
+Bash
+git clone [https://github.com/](https://github.com/)<your-username>/AirOS.git
+cd AirOS
+2. Create and Activate a Virtual Environment
+Windows Note: Create your virtual environment outside OneDrive-synced folders (e.g., C:\venvs\airos_env) to prevent file-locking issues during package installation.
+
+PowerShell
+# Windows (PowerShell)
+python -m venv C:\venvs\airos_env
+C:\venvs\airos_env\Scripts\Activate.ps1
+
+# macOS / Linux
+python3 -m venv airos_env
+source airos_env/bin/activate
+3. Install Dependencies
+Bash
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+Usage & Controls
+Run the application from the root directory:
+
+Bash
+python main.py
+(On first launch, AirOS automatically downloads Google's hand_landmarker.task model to ~/.airos_hand_landmarker.task.)
+
+Ctrl + Alt + A: Pause or resume gesture tracking globally at any time.
+
+System Tray Icon: Right-click the AirOS tray icon to pause tracking, hide/show the webcam HUD, or quit cleanly.
+
+q Key (with HUD focused): Exit the application.
+
+Emergency Failsafe: Move your physical mouse cursor to the top-left corner (0, 0) of your primary monitor to trigger PyAutoGUI's failsafe abort.
+
+Configuration & Calibration
+All sensitivity parameters are defined in airos/config.py and persisted in ~/.airos_profile.json. To fine-tune cursor stability or gesture sensitivity:
+
+Edit smoothening_max, pinch_enter_ratio, or gesture_debounce_frames in airos/config.py.
+
+Delete ~/.airos_profile.json so AirOS regenerates your profile with the updated defaults on next launch.
+
+Running Tests & Packaging
+Run Unit Tests
+Bash
+python -m pytest
+Build a Standalone Desktop Executable (PyInstaller)
+Bash
+pip install pyinstaller
+pyinstaller --noconfirm --onefile --windowed --name "AirOS" --collect-all mediapipe main.py
+
+<ElicitationsGroup message="What would you like to do next with your AirOS project?">
+  <Elicitation label="Implement custom changes to AirOS" query="I have some specific changes and new features I want to add to the AirOS codebase."/>
+  <Elicitation label="Add a live GUI settings window" query="Add a lightweight Tkinter or PyQt settings window so I can tune AirOS smoothing and pinch thresholds live without editing JSON files."/>
+</ElicitationsGroup>
