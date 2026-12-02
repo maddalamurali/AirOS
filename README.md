@@ -38,6 +38,8 @@ AirOS/
 ├── requirements.txt        # Pinned project dependencies
 └── README.md               # Documentation
 
+
+## Actions
 Gesture Reference
 Action	Hand Gesture	Trigger / Behavior
 Move Cursor	Index finger extended only ([0, 1, 0, 0, 0])	Moves cursor across screen inside the active control box.
